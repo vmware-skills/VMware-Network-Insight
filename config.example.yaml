@@ -1,0 +1,6 @@
+default_target: lab
+targets:
+  lab:
+    origin: https://ni.example.com
+    verify_ssl: true
+    environment: lab

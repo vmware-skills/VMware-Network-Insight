@@ -1,0 +1,24 @@
+{
+  "id": "vmware-network-insight",
+  "name": "VMware Network Insight",
+  "description": "Read-only Network Insight traffic, applications and problems. 9 MCP tools.",
+  "skills": [
+    "./skills"
+  ],
+  "mcpServers": {
+    "vmware-network-insight": {
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "vmware-network-insight==0.1.0",
+        "vmware-network-insight-mcp"
+      ]
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

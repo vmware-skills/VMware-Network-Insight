@@ -1,0 +1,94 @@
+{
+  "status": "acceptance scenarios; not autonomous model scores",
+  "expected_answers": "Must be measured on an authorized appliance; do not invent stable production values",
+  "scenarios": [
+    {
+      "id": "api-version-boundary",
+      "question": "Can the advertised API version establish appliance or VCF product compatibility?",
+      "tools": [
+        "get_network_insight_api_version"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "flow-investigation",
+      "question": "Identify an observed flow and inspect its available source, destination and protocol in one incident window.",
+      "tools": [
+        "search_network_entities",
+        "list_network_flows",
+        "get_network_flow"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "application-scope",
+      "question": "Resolve a saved application before interpreting its counts and flow summary.",
+      "tools": [
+        "list_network_applications",
+        "get_network_application",
+        "get_network_application_flow_summary"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "problem-vs-cause",
+      "question": "Inspect a reported problem and distinguish its observation from a confirmed root cause.",
+      "tools": [
+        "list_network_problems",
+        "get_network_problem"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "stable-pagination",
+      "question": "Retrieve multiple flow pages without changing source target, filters or incident window.",
+      "tools": [
+        "list_network_flows"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "source-gap",
+      "question": "Investigate application traffic when the NSX data source or expected flows are absent.",
+      "tools": [
+        "get_network_application",
+        "get_network_application_flow_summary",
+        "list_network_problems"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "denied-source",
+      "question": "Report an authorization denial without switching endpoints or describing zero flows.",
+      "tools": [
+        "list_network_flows"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "unknown-schema",
+      "question": "Stop on a changed search result shape without constructing an empty inventory.",
+      "tools": [
+        "search_network_entities"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "summary-local-paging",
+      "question": "Account for group pages and changing source snapshots without claiming a stable dependency graph.",
+      "tools": [
+        "get_network_application_flow_summary"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    },
+    {
+      "id": "cross-skill-handoff",
+      "question": "Prepare authorized Debug evidence with typed IDs, units, source time and query gaps without copying credentials.",
+      "tools": [
+        "get_network_flow",
+        "get_network_application_flow_summary"
+      ],
+      "status": "pending appliance/native-model acceptance"
+    }
+  ]
+}

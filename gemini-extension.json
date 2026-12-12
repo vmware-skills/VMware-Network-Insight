@@ -1,0 +1,16 @@
+{
+  "name": "vmware-network-insight",
+  "version": "0.1.0",
+  "description": "Read-only Network Insight traffic, applications and problems. 9 MCP tools.",
+  "mcpServers": {
+    "vmware-network-insight": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "vmware-network-insight==0.1.0",
+        "vmware-network-insight-mcp"
+      ]
+    }
+  }
+}

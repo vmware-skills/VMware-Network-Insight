@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "vmware-network-insight",
+  "displayName": "VMware Network Insight",
+  "version": "0.1.0",
+  "description": "Read-only Network Insight traffic, applications and problems. 9 MCP tools.",
+  "author": {
+    "name": "Wei Zhou",
+    "email": "zhouwei008@gmail.com",
+    "url": "https://github.com/vmware-skills"
+  },
+  "homepage": "https://github.com/vmware-skills/VMware-Network-Insight",
+  "repository": "https://github.com/vmware-skills/VMware-Network-Insight",
+  "license": "MIT",
+  "keywords": [
+    "network-insight",
+    "mcp",
+    "vmware",
+    "vsphere"
+  ]
+}

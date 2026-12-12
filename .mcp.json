@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "vmware-network-insight": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "vmware-network-insight==0.1.0",
+        "vmware-network-insight-mcp"
+      ]
+    }
+  }
+}
