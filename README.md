@@ -1,7 +1,19 @@
 <!-- mcp-name: io.github.vmware-skills/vmware-network-insight -->
 # VMware Network Insight
 
-**0.1.0 beta — prepared for release; not yet validated on an appliance.**
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Published the first 0.1.0 beta: nine read-only CLI/MCP operations for API version, entity search, flows, applications, application flow summaries and reported problems.
+- Includes explicit target/window/cursor evidence, token-only local configuration, TLS, Policy/audit and caller roles. It adds no remediation or arbitrary REST execution.
+- Appliance, SaaS, AI Hub and autonomous-model acceptance remain unverified. Local contract, loopback TLS, package and family checks passed; beta availability is not production-compatibility certification.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
+**0.1.0 beta — published; appliance validation is pending.**
 A read-only skill, CLI and MCP component for vRealize Network Insight / Aria
 Operations for Networks, complementing the VMware operations skill family.
 
@@ -11,9 +23,18 @@ have nine guarded/audited CLI twins. Queries keep target, source ID, window,
 collection time and pagination evidence. Missing observations are never health,
 reachability or root-cause verdicts.
 
-## Install locally
+## Install the beta
 
-Requires Python >=3.10 and uv. From this checkout:
+Requires Python >=3.10 and uv:
+
+```sh
+uv tool install vmware-network-insight==0.1.0
+vmware-network-insight --help
+vmware-network-insight doctor
+vmware-network-insight mcp
+```
+
+For development from this checkout:
 
 ```sh
 uv sync --locked
@@ -22,12 +43,10 @@ uv run vmware-network-insight doctor
 uv run vmware-network-insight mcp
 ```
 
-The pinned registry/plugin manifests prepare version 0.1.0 for the coordinated family
-release batch. Until PyPI, ClawHub and the MCP Registry are published and verified,
-use a local executable for an MCP host:
+The pinned manifests use the published 0.1.0 beta. An MCP host can launch it as follows:
 
 ```json
-{"mcpServers":{"vmware-network-insight":{"command":"/absolute/path/VMware-Network-Insight/.venv/bin/vmware-network-insight-mcp","args":[]}}}
+{"mcpServers":{"vmware-network-insight":{"command":"uvx","args":["--from","vmware-network-insight==0.1.0","vmware-network-insight-mcp"]}}}
 ```
 
 See [setup](skills/vmware-network-insight/references/setup-guide.md),

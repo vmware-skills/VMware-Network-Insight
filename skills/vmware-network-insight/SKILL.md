@@ -18,7 +18,7 @@ metadata: {"openclaw":{"requires":{"anyBins":["vmware-network-insight","uvx"]},"
 
 # VMware Network Insight
 
-0.1.0 beta, prepared for release. Source repository:
+0.1.0 beta, published with appliance validation pending. Source repository:
 https://github.com/vmware-skills/VMware-Network-Insight. Package-channel publication
 is handled in a later coordinated batch. Community-maintained, not affiliated with
 VMware/Broadcom. Appliance validation has not been recorded.
