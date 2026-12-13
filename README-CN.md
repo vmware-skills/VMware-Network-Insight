@@ -1,6 +1,18 @@
 # VMware Network Insight
 
-**0.1.0 beta，已准备发布（渠道发布在后续统一批次），尚未做真机验证。**
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 首次发布 0.1.0 beta：提供九个只读 CLI/MCP 操作，覆盖 API 版本、实体搜索、流量、应用、应用流量摘要与源问题。
+- 保留目标、时间窗与游标证据，采用本地 token 配置、TLS、Policy/审计与调用者角色；不提供修复写操作或任意 REST 执行。
+- 真机、SaaS、AI Hub 和自主模型验收仍未完成。本地契约、回环 TLS、安装包及家族检查通过；beta 可获取不等于生产兼容性认证。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
+**0.1.0 beta 已发布，真机验收仍待完成。**
 为 vRealize Network Insight / Aria Operations for Networks 提供独立 skill、CLI
 和 MCP，补齐 VMware 运维家族的流量、应用和网络问题证据。
 
@@ -10,9 +22,18 @@
 应用流量汇总、问题列表/详情。API 版本不代表产品版本或完整兼容性。
 查询保留 target、源 ID、时间窗、采集时间和分页信息。缺少观察不代表健康、可达或已确认根因。
 
-## 本地安装
+## 安装 beta
 
-需要 Python >=3.10 和 uv，在本仓执行：
+需要 Python >=3.10 和 uv：
+
+```sh
+uv tool install vmware-network-insight==0.1.0
+vmware-network-insight --help
+vmware-network-insight doctor
+vmware-network-insight mcp
+```
+
+从本仓开发时执行：
 
 ```sh
 uv sync --locked
@@ -21,11 +42,10 @@ uv run vmware-network-insight doctor
 uv run vmware-network-insight mcp
 ```
 
-manifest 中 0.1.0 的 PyPI、GitHub、插件 pin 为家族统一发布批次准备。
-在 PyPI、ClawHub 和 MCP Registry 发布并核验之前，MCP 宿主应配置本地绝对路径，不要填入凭据：
+manifest 固定使用已发布的 0.1.0 beta。MCP 宿主可按以下方式启动；不要在配置示例中填入凭据：
 
 ```json
-{"mcpServers":{"vmware-network-insight":{"command":"/absolute/path/VMware-Network-Insight/.venv/bin/vmware-network-insight-mcp","args":[]}}}
+{"mcpServers":{"vmware-network-insight":{"command":"uvx","args":["--from","vmware-network-insight==0.1.0","vmware-network-insight-mcp"]}}}
 ```
 
 英文是正本：[唯一 SKILL.md](skills/vmware-network-insight/SKILL.md)、
