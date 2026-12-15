@@ -113,3 +113,5 @@ Debug：证据账本/报告；Pilot：显式授权、仍通过组件自身 MCP �
 
 社区维护，非 VMware/Broadcom 官方或背书项目，MIT 许可证。
 源码地址 https://github.com/vmware-skills/VMware-Network-Insight。
+
+测试：[本地测试与验收边界](TESTING-CN.md)。
