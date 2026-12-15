@@ -111,3 +111,5 @@ unverified boundaries are recorded in [API contract](skills/vmware-network-insig
 The maintainer reports a separate VCF 9 environment containing NSX and Network
 Insight, but no local connection configuration is available. Exact appliance/API
 versions and data-source coverage must be measured when access is configured.
+
+Testing: [local tests and validation boundaries](TESTING.md).
