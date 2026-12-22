@@ -58,9 +58,20 @@ def test_dotenv_permission_and_precedence(tmp_path, monkeypatch):
         env.chmod(0o644)
         with pytest.raises(ConfigError):
             cfg.token("lab")
-    env.unlink()
+
+
+def test_dotenv_symlink_is_refused(tmp_path, monkeypatch):
+    monkeypatch.delenv("VMWARE_NETWORK_INSIGHT_LAB_TOKEN")
+    cfg = load_config()
+    env = cfg.env_file
+    env.unlink(missing_ok=True)
     real = tmp_path / "real"
     real.write_text("x", encoding="utf-8")
-    env.symlink_to(real)
+    try:
+        env.symlink_to(real)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows account lacks symbolic-link privilege (1314)")
+        raise
     with pytest.raises(ConfigError):
         cfg.token("lab")
