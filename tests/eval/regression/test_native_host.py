@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import shutil
 import sqlite3
 import ssl
 import subprocess
@@ -12,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -19,6 +21,8 @@ from tests.test_contract import CASES
 
 
 def test_native_tls_mcp_cli_policy_audit_and_cleanup(tmp_path, monkeypatch):
+    if shutil.which("openssl") is None:
+        pytest.skip("synthetic TLS fixture requires the openssl executable")
     key = tmp_path / "key.pem"
     cert = tmp_path / "cert.pem"
     subprocess.run(
