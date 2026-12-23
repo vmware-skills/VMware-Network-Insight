@@ -37,7 +37,7 @@ VMware/Broadcom. Appliance validation has not been recorded.
 Read [setup](references/setup-guide.md) for local installation/credentials. Connect
 to an explicit Network Insight target; an NSX or Aria Operations endpoint is not a
 substitute. CLI/MCP use existing family Policy, audit and endpoint RBAC. The nine
-MCP tools require no token/password/host argument; credentials are local only.
+[MCP](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) tools require no token/password/host argument; credentials are local only.
 Before querying, establish target, requested facts and a paired UTC epoch-second
 window. Match source identity explicitly; equal names do not establish cross-skill
 identity. Get the advertised API version without treating it as a product-version
